@@ -1,59 +1,46 @@
-# Smart AI Study Assistant
+# Smart AI Study Assistant — Demo Mode
 
-An AI-powered study helper built with Python, Streamlit, PDF text extraction, and the Google Gemini API.
+A Streamlit capstone prototype that demonstrates study-support workflows without an API key.
 
 ## Features
-- PDF upload and text extraction
-- AI notes summarizer
-- MCQ generator
-- Doubt solver
-- Flashcard generator
-- Study timetable generator
-- Responsible AI and human-verification guidance
+- Upload a text-based PDF and extract its text
+- Paste study notes
+- Create an extractive summary from representative sentences
+- Create rule-based fill-in-the-blank practice questions
+- Create flashcard prompts from source sentences
+- Match doubt questions to relevant source passages using keywords
+- Create a basic study timetable
 
-## Requirements
-- Python 3.10+
-- A Gemini API key from Google AI Studio
-- Internet connection for Gemini API requests
+## Demo Mode disclosure
+This version does **not** call Gemini or another LLM. Outputs use local text-processing rules and are clearly labelled as demo outputs. The doubt solver does not provide genuine AI reasoning. Do not present these outputs as generative-AI results.
 
 ## Run locally
+Requires Python 3.10 or newer.
 
-1. Download or clone this repository.
-2. Create and activate a virtual environment.
-3. Install dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Create `.streamlit/secrets.toml` with:
-
-   ```toml
-   GOOGLE_API_KEY = "paste_your_own_key_here"
-   GEMINI_MODEL = "gemini-3.8-flash"
-   ```
-
-5. Start the app:
-
-   ```bash
-   streamlit run app.py
-   ```
-
-Never commit `.streamlit/secrets.toml`, `.env`, or an API key to GitHub.
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
 
 ## Deploy on Streamlit Community Cloud
+- Repository: your GitHub repository
+- Branch: `main`
+- Main file path: `app.py`
+- Requirements file: `requirements.txt`
 
-1. Push the project files to your GitHub repository.
-2. Sign in to Streamlit Community Cloud and create an app from that repository.
-3. Set the main file path to `app.py`.
-4. In the app's Secrets settings, add:
+No Secrets or API key are required for Demo Mode.
 
-   ```toml
-   GOOGLE_API_KEY = "your_key"
-   GEMINI_MODEL = "gemini-3.8-flash"
-   ```
+## Capstone categories
+- Document processing: PDF text extraction with pypdf
+- Workflow/application integration: Streamlit connects uploads, text processing, and study tools
+- Text-processing baseline: local rule-based extraction and matching
 
-5. Deploy and wait for the build to finish.
+A future approved LLM integration can be evaluated against this baseline. Clearly document which components use an LLM and which do not.
 
-## Responsible AI
-Gemini output may be inaccurate or incomplete. Verify generated notes, questions, explanations, and plans against trusted course materials. Do not upload confidential or sensitive documents. Scanned PDFs are not OCR-processed in this starter version.
+## Responsible use and limitations
+- Extractive summaries may miss context.
+- Rule-based questions and flashcards can be simplistic.
+- Keyword matching is not semantic understanding.
+- Scanned PDFs are not OCR-processed.
+- Verify results against trusted study materials.
+- Do not upload private or confidential documents.

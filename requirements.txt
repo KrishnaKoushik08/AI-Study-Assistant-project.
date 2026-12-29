@@ -1,4 +1,2 @@
-
 streamlit>=1.40.0
-google-genai>=3.6.1
 pypdf>=5.0.0
